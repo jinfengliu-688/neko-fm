@@ -1,0 +1,435 @@
+/* Neko FM · 平行时光 */
+.gold, .link.gold, #panel [aria-pressed="true"].link { color: var(--accent); }
+.center-link { display: flex; margin: 14px auto 0; width: max-content; text-decoration: none; }
+button:disabled { opacity: .5; cursor: default; }
+.helper {
+  color: var(--muted);
+  line-height: 1.76;
+  font-weight: 400;
+  font-size: 14px;
+  margin: 12px 0;
+}
+#open-bag { position: relative; }
+#open-bag.unread::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff937e;
+  box-shadow: 0 0 0 2px #292340, 0 0 9px #ffc782;
+}
+.long-name h1 { font-size: clamp(57px, min(6.4vw, 11.45vh), 132px); }
+.station-switch { gap: 10px; }
+.station-switch .rule { margin: 0 7px; }
+#station-dots button { padding: 0 4px; }
+#station-dots button::before { width: 6px; height: 6px; }
+#station-dots [aria-current="true"]::before { width: 20px; }
+#scene-count { display: none; }
+#sky-clock {
+  height: 41px;
+  padding: 0 13px;
+  gap: 8px;
+  background: #17162c78;
+  border-color: #fff9ec5c;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(9px);
+}
+#sky-clock .icon:first-child { color: var(--accent); width: 19px; height: 19px; }
+#sky-clock .icon:last-child { width: 13px; height: 13px; }
+#sky-clock:hover { background: #55516a94; }
+.live .bars i { background: #ffdb82; animation: jam .9s ease-out alternate infinite; animation-play-state: paused; }
+.live.playing .bars i { animation-play-state: running; }
+.live .bars i:nth-child(even) { animation-duration: .5s; }
+.live .bars i:nth-child(3n) { animation-duration: .66s; animation-delay: -.24s; }
+.live .bars i:nth-child(5n) { animation-duration: .33s; }
+.live #duration, .live #track-genre { color: var(--accent); }
+.live #seek, .live #seek-hint { display: none; }
+@keyframes jam { 0% { transform: scaleY(.42); } 100% { transform: scaleY(1.12); } }
+
+/* The travel kit is intentionally tucked away from the player. */
+#panel .panel-head { justify-content: flex-start; gap: 12px; }
+#panel .panel-head #close { margin-left: auto; }
+#panel .panel-head #back { width: 26px; margin-left: -6px; }
+#panel .panel-head #back:hover { color: var(--accent); }
+#panel :is(select, input[type="number"], input[type="text"], input[type="datetime-local"], .save-mix input) {
+  min-width: 0;
+  color: #fff7e9;
+  font: 500 14px Space, "PingFang SC", "Microsoft YaHei", NekoText, sans-serif;
+  padding: 9px 10px;
+  background: #161530b0;
+  border: var(--line);
+  border-radius: 10px;
+}
+#panel select { cursor: pointer; }
+#panel select:focus-visible, #panel textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#panel select option { color: #fff; background: #22203f; }
+#panel-notice {
+  display: none;
+  box-shadow: 0 4px 12px #14132688;
+  text-align: center;
+  border: 1px solid #ffc47460;
+  color: #ffda7b;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  font-size: 14px;
+  background: #2d254a;
+  border-radius: 12px;
+  margin-top: 12px;
+  padding: 11px;
+}
+#panel-notice.seen { display: block; }
+.tab-pair {
+  display: flex;
+  align-items: center;
+  border-radius: 13px;
+  border: 1px solid #ffffff0f;
+  padding: 4px;
+  background: #10102988;
+}
+.tab-pair button, .time-marks button {
+  font-size: 14px;
+  color: #cfcede;
+  white-space: nowrap;
+  padding: 8px 15px;
+  border-radius: 9px;
+}
+.tab-pair button[aria-pressed="true"], .time-marks [aria-pressed="true"] {
+  color: var(--accent);
+  background: #ffffff12;
+}
+.tab-pair.grow { margin-bottom: 18px; }
+.tab-pair.grow button { flex: 1; }
+.panel-row .link[aria-pressed="true"] .icon { fill: #ffda7b60; }
+#panel[data-page="scenes"] { width: min(1170px, calc(100vw - 80px)); }
+#panel #scenes { display: block; }
+.scene-tools { margin: -7px 0 19px; }
+#scene-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+#scene-grid .empty { grid-column: 1 / -1; }
+.card-wrap { position: relative; }
+.scene-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.18;
+}
+.scene-card img { object-position: 68% 50%; }
+.scene-card::after { background: linear-gradient(0deg, #090620f2, #0e0c2861 42%, transparent 78%); }
+.scene-card .icon { left: 11px; }
+.card-wrap .favorite {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border-radius: 50%;
+  border: var(--line);
+  background: #14132b8c;
+  height: 35px;
+  width: 35px;
+}
+.card-wrap .favorite .icon { width: 18px; height: 18px; }
+.scene-card div { left: 8%; bottom: 8%; }
+.scene-card strong { font-size: clamp(18px, 1.82vw, 24px); }
+#scene-help { margin: 16px 2px 0; }
+.queue-tools { padding: 2px 4px 7px; gap: 15px; }
+#queue-description { font-size: 12px; }
+#channels .channel { grid-template-columns: 96px 1fr 44px; min-height: 58px; }
+#channels .channel select { font-size: 14px; padding: 8px 5px; }
+#channels .channel label { padding-left: 7px; }
+#mix #listen { margin-top: 15px; }
+.banner {
+  color: var(--paper);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  background: #251c46 url("../assets/ride/town.png") center 43% / cover no-repeat;
+  border-radius: 16px;
+  border: var(--line);
+  isolation: isolate;
+  padding: 22px;
+  gap: 7px;
+  text-align: left;
+  min-height: 146px;
+  overflow: hidden;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #111128f5 0%, #15152ca0 47%, #14163122 94%);
+  z-index: -1;
+}
+.banner strong { font: 400 28px/1.25 NekoType, NekoText, sans-serif; }
+.banner span { font-size: 13px; text-shadow: 0 2px 3px #110d29; }
+.banner span:first-child { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+.mail-banner { background-image: url("../assets/ocean/preview.png"); }
+.bag-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.bag-grid button {
+  font-size: 15px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #e6e1ff1b;
+  background: #ffffff09;
+}
+.bag-grid .icon { color: var(--accent); width: 21px; height: 21px; }
+.bag-grid button:nth-child(2n) .icon { color: #9bc3ff; }
+.bag-grid button:nth-child(3n) .icon { color: #ffadbd; }
+#offline-progress { width: 100%; accent-color: var(--accent); margin-top: 14px; }
+
+/* A side dial keeps the sunset in view during tuning. */
+#panel[data-page="climate"] {
+  width: min(407px, 45vw);
+  right: auto;
+  margin-left: var(--edge);
+  background: linear-gradient(130deg, #272544fb, #18162fe8);
+  backdrop-filter: blur(26px);
+}
+#panel[data-page="climate"]::backdrop { background: #0e10241c; backdrop-filter: none; }
+.adjusting .station, .adjusting .masthead, .adjusting .player { opacity: 0; }
+.adjusting .scrim { opacity: 0; }
+#time-value { font-size: 31px; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+#day-time {
+  margin: 26px 0 4px;
+  width: 100%;
+  appearance: none;
+  cursor: pointer;
+  height: 10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #303574, #a660ae 19%, #ffc796 26%, #85d9f9 45%, #83caff 59%, #ffac68 75%, #905baf 82%, #343878);
+}
+#day-time::-webkit-slider-thumb {
+  appearance: none;
+  background: #fffdf1;
+  height: 21px;
+  width: 21px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 10px #201d4e9c;
+}
+.time-marks { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.time-marks button { padding-inline: 6px; }
+#weathers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 19px 0 10px; }
+#weathers button {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  border: 1px solid #c3c0f12b;
+  border-radius: 13px;
+  padding: 12px 3px;
+  font-size: 13px;
+  color: #ecebfd;
+  background: #ffffff07;
+}
+#weathers [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: #ffda7b0e; }
+#strength-row { font-size: 14px; grid-template-columns: 54px 1fr 47px; }
+#strength-row input { min-width: 0; width: 100%; --on: var(--accent); }
+#strength-row output { text-align: right; font-variant-numeric: tabular-nums; }
+.seed-row { border-top: var(--line); padding-top: 15px; margin-top: 8px; }
+#seed { width: 102px; text-align: center; }
+#world-hint { font-size: 13px; color: #d2cfe0; }
+#clear-stars { color: #ffb4b6; margin-top: 9px; }
+
+/* Post office and saved combinations */
+.save-mix { display: flex; align-items: center; gap: 12px; }
+.save-mix input { flex: 1; height: 45px; }
+.save-mix .action { width: 112px; height: 45px; margin: 0; }
+.journal-list { max-height: 48dvh; overflow-y: auto; scrollbar-width: thin; }
+.journal-row { display: flex; gap: 14px; padding: 14px 3px; border-bottom: 1px solid #fff2; }
+.journal-row .pick img { width: 82px; border-radius: 9px; }
+.journal-row .pick strong { overflow-wrap: anywhere; }
+.journal-row .pick p { line-height: 1.6; }
+.journal-row .remove-entry { flex-shrink: 0; font-size: 12px; }
+#mail .helper { font-size: 13px; }
+#mail form .panel-row { color: var(--paper); }
+#mail input[type="datetime-local"] { max-width: 72%; }
+#mail .time-marks { margin-top: 9px; }
+.letter-paper {
+  padding: 20px;
+  margin: 14px 0 20px;
+  color: #30243e;
+  border-radius: 11px;
+  background: #fff1d7;
+  border-top: 5px solid #e7aa68;
+  text-align: left;
+  line-height: 1.95;
+}
+.letter-paper strong { font-size: 15px; }
+.letter-paper p { color: #875044; text-align: right; font-size: 12px; }
+.letter-paper img { width: 100%; border-radius: 6px; margin-bottom: 14px; max-height: 168px; object-fit: cover; }
+.letter-paper div { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 20px; }
+.letter-paper textarea {
+  width: 100%;
+  background: repeating-linear-gradient(transparent, transparent 30px, #76472f29 30px 31px);
+  padding: 0 3px;
+  height: clamp(94px, 19vh, 162px);
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 31px;
+  resize: vertical;
+  display: block;
+  margin: 8px 0;
+}
+.letter-paper textarea::placeholder { color: #8e7a6a; }
+
+/* Focus express */
+.travelling .station-switch { display: none; }
+#riding { display: flex; align-items: center; gap: 14px; margin-top: 4vh; pointer-events: auto; }
+#ride-clock, #ride-pause { background: #161631a6; backdrop-filter: blur(9px); border: var(--line); }
+#ride-clock {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  padding: 11px 25px;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+#ride-clock::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--route); background: var(--accent); }
+#ride-clock time, .focus-time { font-variant-numeric: tabular-nums; color: var(--accent); }
+#ride-clock time { font-size: 26px; font-weight: 600; }
+#ride-clock span { font-size: 14px; }
+#timer #clock { font-size: 42px; margin-top: 24px; }
+.focus-time { display: block; text-align: center; font-size: 55px; }
+.route { display: flex; align-items: start; justify-content: space-between; margin: 23px 0; }
+.route span { flex: 1; position: relative; text-align: center; font-size: 13px; color: var(--muted); }
+.route span::before {
+  content: "";
+  display: block;
+  margin: 4px auto 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #817c9a;
+}
+.route span:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: calc(50% + 9px);
+  width: calc(100% - 18px);
+  height: 1px;
+  background: #fff4;
+}
+.route .passed { color: var(--accent); }
+.route .passed::before { background: var(--accent); }
+.route [aria-current="true"]::before { box-shadow: 0 0 0 4px #ffda7b38; }
+#trip-length { margin-bottom: 13px; }
+#trip-length button { border: var(--line); flex: 1; }
+#ride-length { width: 90px; }
+#tickets select { width: 100%; }
+.ticket-detail canvas { width: 100%; border-radius: 10px; display: block; margin-top: 20px; }
+
+@media (hover: hover) {
+  .banner:hover, .bag-grid button:hover, #weathers button:hover { border-color: #ffeab78a; transform: translateY(-2px); }
+  .time-marks button:hover, .tab-pair button:hover, #ride-pause:hover, .journal-row .pick:hover { color: var(--accent); }
+}
+@media (max-width: 1100px) {
+  #panel[data-page="scenes"] { width: min(820px, calc(100vw - 50px)); }
+  #scene-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scene-card { aspect-ratio: 1.54; }
+  .masthead nav { gap: 7px; }
+  #station-dots { display: none; }
+  #scene-count { display: block; font: 600 14px Space, sans-serif; width: 71px; min-height: 40px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+  .station-switch { gap: 6px; }
+  .tool { padding: 0 13px; }
+}
+@media (max-width: 800px) {
+  .masthead nav { gap: 6px; }
+  .masthead .rule { display: none; }
+  #panel[data-page="climate"] { width: min(96vw, 430px); left: 0; right: 0; margin: auto; }
+  #panel[data-page="scenes"] { width: calc(100vw - 30px); }
+  #scene-grid { grid-template-columns: 1fr 1fr; }
+  .scene-card { aspect-ratio: 1.38; }
+}
+@media (max-width: 600px), (max-aspect-ratio: 21/25) {
+  .long-name h1 { font-size: min(14.2vw, 8vh); }
+  .station-switch { gap: 5px; }
+  #scene-count { font-size: 13px; width: 62px; }
+  #sky-clock { width: auto; font-size: 13px; height: 38px; gap: 7px; padding-inline: 12px; }
+  #sky-clock .icon:first-child { width: 16px; height: 16px; }
+  .station-switch .rule { margin: 0 9px; }
+}
+@media (max-width: 520px) {
+  #panel[data-page="climate"] {
+    width: calc(100vw - 22px);
+    margin-bottom: calc(12px + env(safe-area-inset-bottom));
+    padding: 19px;
+    max-height: 71dvh;
+  }
+  #panel[data-page="climate"] .panel-head { margin-bottom: 8px; }
+  .adjusting #world { transform: translateY(-23%); }
+  #world-hint { margin: 5px 0; }
+  #day-time { margin-top: 17px; }
+  #weathers { margin: 9px 0 6px; }
+  #weathers button { padding-block: 9px; }
+  #strength-row { min-height: 42px; }
+  .seed-row { padding-top: 10px; margin-top: 6px; }
+  .scene-card { aspect-ratio: 1.06; }
+  .scene-card .icon { left: 7px; }
+  .scene-card strong { font-size: 18px; }
+  #scene-grid { gap: 8px; }
+  .card-wrap .favorite { width: 32px; height: 32px; top: 5px; right: 5px; }
+  .banner { padding: 17px; min-height: 129px; }
+  .bag-grid button { font-size: 14px; gap: 9px; padding: 17px 12px; }
+  .route span { font-size: 11px; }
+  #ride-clock { padding: 7px 18px; }
+  #ride-clock time { font-size: 21px; }
+  #channels .channel { grid-template-columns: 87px 1fr 42px; min-height: 52px; }
+  .time-marks button, #trip-length button { font-size: 13px; }
+  .journal-row .pick img { width: 60px; }
+  #panel-notice { font-size: 13px; }
+}
+@media (max-width: 401px) {
+  .masthead .brand { font-size: 25px; gap: 4px; }
+  .masthead .brand img { width: 37px; }
+  .masthead .tool, #fullscreen { height: 35px; width: 35px; }
+  .masthead nav { gap: 5px; }
+  .bag-grid button { font-size: 13px; }
+  .tab-pair button { padding-inline: 10px; }
+}
+@media (max-width: 355px) {
+  .masthead .brand { font-size: 22px; }
+  .masthead .brand img { width: 31px; }
+  .masthead .tool, #fullscreen { height: 32px; width: 32px; }
+  .masthead nav { gap: 3px; }
+  .banner { min-height: 107px; }
+  .banner strong { font-size: 23px; }
+  .scene-card strong { font-size: 16px; }
+  #panel .panel-head h2 { font-size: 20px; }
+  #channels .channel { min-height: 46px; }
+  .panel-row .link, .panel-row { font-size: 13px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .banner { min-height: 102px; padding: 14px; }
+  #panel[data-page="scenes"] { width: 95vw; }
+  #scene-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scene-card { aspect-ratio: 1.4; }
+  .scene-card strong { font-size: 16px; }
+  #panel[data-page="climate"] { width: min(45vw,388px); margin-left: var(--edge); }
+  #weathers { gap: 5px; }
+  #weathers button { font-size: 11px; }
+  .long-name h1 { font-size: 11.7vh; }
+  #sky-clock { height: 32px; padding-inline: 9px; font-size: 12px; }
+  #sky-clock .icon { width: 15px; height: 15px; }
+  #channels .channel { min-height: 42px; }
+  #ride-clock { padding: 5px 15px; }
+}
